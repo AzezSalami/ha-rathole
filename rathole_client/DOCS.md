@@ -28,7 +28,7 @@ Keep the service bound to `127.0.0.1` and publish it through a reverse proxy wit
 
 | Option | Value |
 |---|---|
-| `server_address` | Server IP and port, for example `203.0.113.10:2333`. Use an IP address: the bundled program may not resolve host names. |
+| `server_address` | Server IP or host name and port, for example `203.0.113.10:2333`. |
 | `token` | The `token` of the `hass` service. |
 | `server_public_key` | The public key that belongs to the server's private key (`remote_public_key`). |
 | `local_address` | Default `127.0.0.1:8123`. Change it only if Home Assistant listens elsewhere. |
