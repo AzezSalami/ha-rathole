@@ -1,0 +1,13 @@
+configuration:
+  server_address:
+    name: "Server address"
+    description: "Your rathole server as IP:port, for example 203.0.113.10:2333."
+  token:
+    name: "Token"
+    description: "The token of the 'hass' service. It must match the server."
+  server_public_key:
+    name: "Server public key"
+    description: "The server's Noise public key (remote_public_key), 44 characters."
+  local_address:
+    name: "Home Assistant address"
+    description: "Where this app reaches Home Assistant. Keep 127.0.0.1:8123 on the same machine."

@@ -1,0 +1,3 @@
+# Linux line endings are required: run.sh fails to start with Windows line endings.
+* text=auto eol=lf
+*.png binary

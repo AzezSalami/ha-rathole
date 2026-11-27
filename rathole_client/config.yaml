@@ -1,0 +1,21 @@
+name: "Rathole client"
+version: "1.0.0"
+slug: "rathole_client"
+description: "Encrypted tunnel from Home Assistant to your own rathole server"
+arch:
+  - amd64
+init: false
+startup: services
+boot: auto
+# Lets the client reach Home Assistant on 127.0.0.1
+host_network: true
+options:
+  server_address: null
+  token: null
+  server_public_key: null
+  local_address: "127.0.0.1:8123"
+schema:
+  server_address: str
+  token: password
+  server_public_key: str
+  local_address: str

@@ -1,0 +1,6 @@
+# Never commit secrets
+*.toml
+*.env
+.env
+*.key
+*.pem
