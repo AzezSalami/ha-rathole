@@ -1,5 +1,5 @@
 name: "Rathole client"
-version: "1.0.1"
+version: "1.0.2"
 slug: "rathole_client"
 description: "Encrypted tunnel from Home Assistant to your own rathole server"
 arch:

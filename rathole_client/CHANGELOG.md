@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- New icon and logo, using the Tinyauth mascot.
+
 ## 1.0.1
 
 - Fix installation failure (exit code 127): build on the Debian base image, which provides the libraries rathole needs.
