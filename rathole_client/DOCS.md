@@ -66,6 +66,8 @@ The app uses the **host network** so it can reach Home Assistant on `127.0.0.1`.
 | Connection refused or timed out | Server address, server running, and TCP port 2333 allowed by every firewall. |
 | Handshake or authentication errors | Public key and token match the server. |
 
-## Updating rathole
+## Updates
 
-In `Dockerfile`, change `RATHOLE_VERSION` and `RATHOLE_SHA256`, then raise `version` in `config.yaml` and add a `CHANGELOG.md` entry. Keep the server and client on the same version.
+Each new rathole release becomes a new app version. To install updates without a click, turn on **Auto update** on the app's **Info** tab.
+
+When an update moves to a new rathole version, the changelog says so. Update your rathole server to the same version.

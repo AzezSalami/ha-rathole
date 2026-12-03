@@ -1,0 +1,59 @@
+name: Update rathole
+
+# Checks daily for a new rathole release. When there is one, it opens a pull
+# request with the new rathole version and SHA256, the next app version and a
+# CHANGELOG entry. Home Assistant offers the update once you merge it.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-rathole
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for a new rathole release
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/update-rathole.sh rathole_client
+
+      - name: Open a pull request
+        if: steps.update.outputs.rathole_version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RATHOLE_VERSION: ${{ steps.update.outputs.rathole_version }}
+          PREVIOUS_VERSION: ${{ steps.update.outputs.previous_version }}
+          APP_VERSION: ${{ steps.update.outputs.app_version }}
+          SHA256: ${{ steps.update.outputs.sha256 }}
+        run: |
+          branch="update-rathole-$RATHOLE_VERSION"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "Branch $branch already exists; its pull request is already open or was closed on purpose."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -am "Update rathole to $RATHOLE_VERSION (app $APP_VERSION)"
+          git push origin "$branch"
+          gh pr create --base "${{ github.event.repository.default_branch }}" --head "$branch" \
+            --title "Update rathole to $RATHOLE_VERSION" \
+            --body "$(cat <<EOF
+          Updates the Rathole client app from rathole $PREVIOUS_VERSION to $RATHOLE_VERSION and raises the app version to $APP_VERSION.
+
+          - Release notes: https://github.com/rathole-org/rathole/releases/tag/$RATHOLE_VERSION
+          - SHA256 of \`rathole-x86_64-unknown-linux-gnu.zip\`: \`$SHA256\`
+
+          rathole publishes no checksums, so this SHA256 was computed from the downloaded file. Check the release looks genuine before merging, and update your rathole server to the same version.
+          EOF
+          )"
