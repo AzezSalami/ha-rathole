@@ -32,6 +32,17 @@ Keep the service bound to `127.0.0.1` and publish it through a reverse proxy wit
 | `token` | The `token` of the `hass` service. |
 | `server_public_key` | The public key that belongs to the server's private key (`remote_public_key`). |
 | `local_address` | Default `127.0.0.1:8123`. Change it only if Home Assistant listens elsewhere. |
+| `extra_services` | Optional list of other apps, each with a `name` and a `local_address`. |
+
+### Extra services
+
+```yaml
+extra_services:
+  - name: jellyfin
+    local_address: 127.0.0.1:8096
+```
+
+The server needs a service with the same `name` and the same `token` as `hass`, bound to `127.0.0.1` on a free port. Publish it through the reverse proxy under its own name.
 
 Enter values without quotes. Select **Save**, then **Start**. Turn on **Watchdog** so the app restarts if it stops.
 

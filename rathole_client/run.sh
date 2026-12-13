@@ -33,6 +33,25 @@ token = "${token}"
 local_addr = "${local_address}"
 EOF
 
+# Extra services, for example another add-on. The server must have a service
+# with the same name and token.
+used=" hass "
+if bashio::config.has_value 'extra_services'; then
+    for i in $(bashio::config 'extra_services|keys'); do
+        name="$(bashio::config "extra_services[${i}].name")"
+        address="$(bashio::config "extra_services[${i}].local_address")"
+        check "extra_services name" "${name}" '^[a-z0-9]([a-z0-9-]*[a-z0-9])?$'
+        check "extra_services local_address" "${address}" '^[A-Za-z0-9.-]+:[0-9]{1,5}$'
+        if [[ "${used}" == *" ${name} "* ]]; then
+            bashio::exit.nok "Service name '${name}' is used twice ('hass' is Home Assistant itself)."
+        fi
+        used="${used}${name} "
+        printf '\n[client.services.%s]\ntoken = "%s"\nlocal_addr = "%s"\n' \
+            "${name}" "${token}" "${address}" >> /tmp/rathole-client.toml
+        bashio::log.info "Also forwarding '${name}' to ${address}"
+    done
+fi
+
 bashio::log.info "Connecting to ${server_address}, forwarding to ${local_address}"
 export RUST_LOG=info
 exec /usr/local/bin/rathole --client /tmp/rathole-client.toml

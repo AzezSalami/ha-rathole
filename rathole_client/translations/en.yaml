@@ -11,3 +11,6 @@ configuration:
   local_address:
     name: "Home Assistant address"
     description: "Where this app reaches Home Assistant. Keep 127.0.0.1:8123 on the same machine."
+  extra_services:
+    name: "Extra services"
+    description: "Other apps to reach from outside, for example name jellyfin with local_address 127.0.0.1:8096. The name must match the server."

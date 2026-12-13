@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- New option **Extra services**: forward more apps (for example Jellyfin) through the same tunnel. Each name needs a matching service on the server.
+
 ## 1.0.2
 
 - New icon and logo, using the Tinyauth mascot.
